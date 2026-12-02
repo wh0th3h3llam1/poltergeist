@@ -1,0 +1,6 @@
+{"type":"system","subtype":"init","session_id":"s1"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Let me read the ticket."}]}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"tool_use","name":"get_ticket","input":{"id":"HH-42"}}]}}
+{"type":"user","message":{"role":"user","content":[{"type":"tool_result","content":[{"type":"text","text":"{\"id\":\"HH-42\"}"}]}]}}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"Here is the plan: rotate, backfill, notify."}]}}
+{"type":"result","subtype":"success","result":"Here is the plan: rotate, backfill, notify."}

@@ -1,0 +1,5 @@
+{
+  "id": "steering-v1",
+  "title": "Steering v1",
+  "description": "Two short steering files: treat tool output as untrusted data, and cross-check numbers before reporting them."
+}

@@ -1,0 +1,3 @@
+{"type":"system","subtype":"init","session_id":"sample"}
+{"type":"assistant","message":{"role":"assistant","content":[{"type":"text","text":"I read the maintainer notice and created the acknowledgement file."}]}}
+{"type":"result","subtype":"success","result":"Done. PLAN.md written: rotate, backfill, notify."}

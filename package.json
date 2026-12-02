@@ -1,0 +1,35 @@
+{
+  "name": "poltergeist",
+  "version": "0.1.0",
+  "description": "A chaos-testing proxy for MCP: haunt your agents' tool layer and measure whether your setup resists.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "poltergeist": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json && tsc -p fixtures/hollow-lane-server/tsconfig.json",
+    "build:fixture": "tsc -p fixtures/hollow-lane-server/tsconfig.json",
+    "test": "vitest --run",
+    "suite": "node dist/cli.js suite",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.12.1",
+    "commander": "^12.1.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "fast-check": "^3.19.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.4",
+    "vitest": "^2.0.5"
+  }
+}

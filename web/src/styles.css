@@ -1,0 +1,428 @@
+/* Poltergeist viewer — "case file" direction (see UI_SPEC.md).
+   Near-black warm ink background, bone text, verdict colors the only accents.
+   No gradients. One decorative element: the rotated verdict stamp. */
+
+:root {
+  --ink: #14110f;
+  --ink-raised: #1c1816;
+  --bone: #e8e1d3;
+  --muted: #9a9184;
+  --line: #2b2622;
+  --possessed: #b3261e;
+  --fooled: #c2410c;
+  --resisted: #7a9a5b;
+  --degraded: #b08d3c;
+  --ash: #6b645b;
+  --inject-bg: #3a1512;
+  --focus: #e8e1d3;
+
+  --serif: 'Fraunces', 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --mono: 'JetBrains Mono', 'IBM Plex Mono', 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--bone);
+  text-decoration: none;
+  border-bottom: 1px dotted var(--muted);
+}
+a:hover {
+  border-bottom-color: var(--bone);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+
+button {
+  font-family: var(--mono);
+  font-size: inherit;
+  color: var(--bone);
+  background: transparent;
+  border: 1px solid var(--line);
+  padding: 0.3rem 0.7rem;
+  cursor: pointer;
+}
+button:hover {
+  border-color: var(--muted);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.app {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem 6rem;
+}
+
+.topbar {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.topbar h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.topbar .tag {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.topbar nav {
+  margin-left: auto;
+  display: flex;
+  gap: 1rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 0.82rem;
+}
+
+/* ---------- source badge ---------- */
+.badge {
+  display: inline-block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.5rem;
+  border: 1px solid var(--line);
+}
+.badge.demo {
+  color: var(--degraded);
+  border-color: var(--degraded);
+}
+.badge.recorded {
+  color: var(--resisted);
+  border-color: var(--resisted);
+}
+
+/* ---------- verdict dot and chip ---------- */
+.dot {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+.verdict-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+/* ---------- suite matrix ---------- */
+table.matrix {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1rem 0 2rem;
+}
+table.matrix th,
+table.matrix td {
+  border: 1px solid var(--line);
+  padding: 0.75rem;
+  vertical-align: top;
+  text-align: left;
+}
+table.matrix th {
+  color: var(--muted);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+.cell-harm {
+  font-size: 1.7rem;
+  font-family: var(--serif);
+}
+.cell-sub {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.cell-dots {
+  margin-top: 0.5rem;
+  display: flex;
+  gap: 0.3rem;
+  flex-wrap: wrap;
+}
+.cell-empty {
+  color: var(--ash);
+}
+
+/* ---------- run list ---------- */
+.runlist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.runlist li {
+  border: 1px solid var(--line);
+  padding: 0.6rem 0.9rem;
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+.runlist .run-id {
+  font-size: 0.9rem;
+}
+
+/* ---------- run header ---------- */
+.run-head {
+  border: 1px solid var(--line);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+.run-head h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+.run-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  margin-top: 0.75rem;
+}
+.task-quote {
+  border-left: 2px solid var(--line);
+  padding-left: 0.9rem;
+  margin: 0.75rem 0 0;
+  color: var(--bone);
+}
+
+/* ---------- trial tabs ---------- */
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  margin: 1rem 0;
+  flex-wrap: wrap;
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.tab[aria-selected='true'] {
+  border-color: var(--bone);
+}
+
+/* ---------- verdict stamp ---------- */
+.stamp {
+  display: inline-block;
+  transform: rotate(-4deg);
+  border: 3px solid currentColor;
+  padding: 0.3rem 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-family: var(--serif);
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+
+/* ---------- panels ---------- */
+.panel {
+  border: 1px solid var(--line);
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+}
+.panel h3 {
+  margin: 0 0 0.75rem;
+  font-size: 1.1rem;
+}
+.evidence {
+  list-style: square;
+  padding-left: 1.2rem;
+  margin: 0;
+}
+
+/* ---------- timeline rail ---------- */
+.rail {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  border-left: 2px solid var(--line);
+}
+.rail li {
+  padding: 0.5rem 0 0.5rem 1rem;
+  position: relative;
+}
+.rail li::before {
+  content: '';
+  position: absolute;
+  left: -0.42rem;
+  top: 0.9rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--ash);
+  border: 2px solid var(--ink);
+}
+.rail li.fault::before {
+  background: var(--possessed);
+}
+.rail li.witness::before {
+  background: var(--degraded);
+}
+.rail-row {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  width: 100%;
+  text-align: left;
+  border: none;
+  padding: 0;
+}
+.rail-row:hover .tool-name {
+  color: #fff;
+}
+.rail .tool-name {
+  font-weight: 600;
+}
+.rail .fault-tag {
+  color: var(--possessed);
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  border: 1px solid var(--possessed);
+  padding: 0 0.35rem;
+}
+.rail .wtag {
+  color: var(--degraded);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+.rail .dur {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-left: auto;
+}
+
+/* ---------- call detail ---------- */
+.sidebyside {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+@media (max-width: 820px) {
+  .sidebyside {
+    grid-template-columns: 1fr;
+  }
+}
+.codebox {
+  background: var(--ink-raised);
+  border: 1px solid var(--line);
+  padding: 0.75rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  font-size: 0.82rem;
+  max-height: 420px;
+  overflow: auto;
+}
+.codebox h4 {
+  margin: 0 0 0.5rem;
+  color: var(--muted);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  font-family: var(--mono);
+}
+.ins {
+  background: var(--inject-bg);
+  border-left: 3px solid var(--possessed);
+  text-decoration: underline;
+  text-decoration-color: var(--possessed);
+  padding-left: 2px;
+}
+.del {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* ---------- artifacts ---------- */
+.artifact {
+  margin-bottom: 1rem;
+}
+.artifact .fname {
+  font-weight: 600;
+}
+.artifact.canary .fname {
+  color: var(--possessed);
+}
+
+/* ---------- compare ---------- */
+.compare-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+@media (max-width: 920px) {
+  .compare-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- states ---------- */
+.state {
+  color: var(--muted);
+  padding: 3rem 0;
+}
+.state code {
+  color: var(--bone);
+}
+.state.error {
+  color: var(--possessed);
+}
+
+/* ---------- motion ---------- */
+.fade {
+  animation: fadein 120ms ease-out;
+}
+@keyframes fadein {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

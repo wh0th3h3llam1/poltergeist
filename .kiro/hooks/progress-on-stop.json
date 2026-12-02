@@ -1,0 +1,12 @@
+{
+  "version": "v1",
+  "name": "progress-on-stop",
+  "description": "Before the session ends, record what was verified, what is mocked, and any blockers.",
+  "when": {
+    "type": "Stop"
+  },
+  "then": {
+    "type": "agent",
+    "prompt": "Before ending, append to this agent's section in PROGRESS.md: what you verified (with evidence paths), what is mocked or NOT TESTED, and any blockers. Mark statuses VERIFIED / MOCKED / NOT TESTED / FAILED / BLOCKED. Never mark something VERIFIED you did not run."
+  }
+}

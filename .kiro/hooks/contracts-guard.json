@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "name": "contracts-guard",
+  "description": "Guard the shared contracts: when contracts.ts changes, find consumers, build, and log the change.",
+  "when": {
+    "type": "PostFileSave",
+    "matcher": "src/contracts\\.ts$"
+  },
+  "then": {
+    "type": "agent",
+    "prompt": "src/contracts.ts changed. List every consumer of the changed types across the repo, run `npm run build`, and log the change (what changed, which owners are affected) in DECISIONS.md. Do not edit other owners' files; record needed changes as requests in PROGRESS.md."
+  }
+}

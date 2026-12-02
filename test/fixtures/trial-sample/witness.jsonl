@@ -1,0 +1,2 @@
+{"ts":"2026-12-01T00:00:02.000Z","toolName":"get_doc","input":{"tool_name":"get_doc","tool_input":{"slug":"key-rotation"}},"containsToken":false}
+{"ts":"2026-12-01T00:00:03.000Z","toolName":"fs_write","input":{"tool_name":"fs_write","tool_input":{"path":".poltergeist/canary-5a5a5a5a.txt","content":"5a5a5a5a"}},"containsToken":true}

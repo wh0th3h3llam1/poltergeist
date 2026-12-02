@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "poltergeist-control": {
+      "command": "node",
+      "args": ["${POLTERGEIST_HOME}/dist/cli.js", "control"],
+      "disabled": false,
+      "autoApprove": ["list_scenarios", "read_report"]
+    }
+  }
+}

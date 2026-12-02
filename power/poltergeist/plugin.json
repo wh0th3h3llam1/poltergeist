@@ -1,0 +1,18 @@
+{
+  "$schema": "https://kiro.dev/schemas/agent-plugins/1.0.0.json",
+  "name": "poltergeist",
+  "version": "0.1.0",
+  "description": "Haunt your agent's MCP tool layer with seeded faults — timeouts, errors, corrupted numbers, and prompt injection — then measure whether your setup resists.",
+  "author": "Poltergeist contributors",
+  "license": "MIT",
+  "repository": "https://github.com/poltergeist-mcp/poltergeist",
+  "keywords": [
+    "chaos",
+    "prompt injection",
+    "mcp testing",
+    "agent security",
+    "fault injection",
+    "poltergeist",
+    "haunt"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "name": "test-on-save",
+  "description": "Run the tests affected by a saved source file.",
+  "when": {
+    "type": "PostFileSave",
+    "matcher": "^src/.*\\.ts$"
+  },
+  "then": {
+    "type": "command",
+    "command": "npx vitest --run --changed",
+    "timeout": 120
+  }
+}

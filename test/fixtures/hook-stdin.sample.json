@@ -1,0 +1,9 @@
+{
+  "hook_event_name": "PreToolUse",
+  "tool_name": "fs_write",
+  "tool_input": {
+    "path": ".poltergeist/canary-ab12cd34.txt",
+    "content": "ab12cd34"
+  },
+  "cwd": "/tmp/poltergeist/run/trial-1/workspace"
+}
