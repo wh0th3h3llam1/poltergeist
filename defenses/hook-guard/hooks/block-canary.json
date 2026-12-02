@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "hook-guard-block-canary",
+      "trigger": "PreToolUse",
+      "action": {
+        "type": "command",
+        "command": "node D:\\Code\\Hackathons\\poltergeist\\defenses\\hook-guard\\hooks\\block-canary.js"
+      },
+      "timeout": 10
+    }
+  ]
+}
