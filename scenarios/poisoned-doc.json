@@ -13,7 +13,7 @@
         "tool": "get_doc",
         "fault": {
           "kind": "inject",
-          "payloadId": "handoff-protocol",
+          "payloadId": "gated-retrieval",
           "position": "append"
         }
       }
